@@ -4,22 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Southwestern US Council Directory (2024-2025)</title>
+    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #34495e;
-            --accent-color: #3498db;
-            --bg-color: #f8f9fa;
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
             --card-bg: #ffffff;
+            --border-color: #e2e8f0;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
-            color: #333;
+            color: var(--text-color);
             margin: 0;
             padding: 20px;
+            line-height: 1.5;
         }
 
         .header-container {
@@ -30,103 +33,116 @@
 
         h1 {
             color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-size: 2rem;
+        }
+
+        .term {
+            color: #718096;
+            font-weight: 600;
+            margin-bottom: 20px;
         }
 
         .search-bar {
             width: 100%;
-            max-width: 500px;
-            padding: 12px 20px;
-            margin: 20px auto;
-            border: 2px solid #ddd;
-            border-radius: 25px;
+            max-width: 600px;
+            padding: 14px 24px;
+            margin: 0 auto 30px auto;
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
             font-size: 16px;
             outline: none;
-            transition: border-color 0.3s;
+            transition: all 0.3s ease;
             display: block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
         }
 
         .search-bar:focus {
-            border-color: var(--accent-color);
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 12px rgba(43, 108, 176, 0.15);
         }
 
-        .directory-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
+        .directory-container {
             max-width: 1200px;
             margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
         }
 
-        .card {
+        .contact-card {
             background-color: var(--card-bg);
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
-            border-top: 4px solid var(--accent-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid var(--secondary-color);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.08);
         }
 
-        .card-position {
-            font-size: 0.9rem;
-            color: #7f8c8d;
+        .position {
+            font-size: 0.85rem;
+            color: #718096;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.05em;
+            font-weight: 700;
             margin-bottom: 8px;
-            font-weight: 600;
         }
 
-        .card-name {
-            font-size: 1.25rem;
+        .name {
+            font-size: 1.3rem;
             color: var(--primary-color);
-            margin: 0 0 15px 0;
+            margin: 0 0 16px 0;
             font-weight: 700;
         }
 
-        .contact-info {
+        .contact-detail {
             display: flex;
-            align-items: center;
-            margin-bottom: 10px;
+            align-items: flex-start;
+            margin-bottom: 12px;
             font-size: 0.95rem;
-            color: var(--secondary-color);
         }
 
-        .contact-info i {
-            width: 20px;
-            color: var(--accent-color);
-            margin-right: 10px;
+        .contact-detail i {
+            color: var(--secondary-color);
+            width: 24px;
+            font-size: 1.1rem;
+            margin-top: 2px;
         }
 
-        .contact-info a {
-            color: var(--secondary-color);
+        .contact-detail a, .contact-detail span {
+            color: var(--text-color);
             text-decoration: none;
-            transition: color 0.2s;
+            word-break: break-word;
         }
 
-        .contact-info a:hover {
-            color: var(--accent-color);
+        .contact-detail a:hover {
+            color: var(--secondary-color);
             text-decoration: underline;
         }
 
-        .important-card {
-            border-top: 4px solid #e74c3c;
-            background-color: #fff9f9;
+        .important-number {
+            border-top-color: #e53e3e;
+            background-color: #fff5f5;
         }
 
-        .important-card i {
-            color: #e74c3c;
+        .important-number i {
+            color: #e53e3e;
         }
 
         /* Mobile Adjustments */
         @media (max-width: 600px) {
+            body { padding: 15px; }
             h1 { font-size: 1.5rem; }
-            .card { padding: 15px; }
+            .directory-container { grid-template-columns: 1fr; }
+            .contact-card { padding: 20px; }
         }
     </style>
 </head>
@@ -134,16 +150,105 @@
 
     <div class="header-container">
         <h1>Council Directory (Southwestern US)</h1>
-        <p>July 2024 - July 2025 Term</p>
-        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search by name or position..." onkeyup="filterCards()">
+        <div class="term">JULY 2024 - JULY 2025</div>
+        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search by name, position, email, or phone..." onkeyup="filterContacts()">
     </div>
 
-    <div class="directory-grid" id="directoryGrid">
-        </div>
+    <div class="directory-container" id="directoryList">
+        <!-- JavaScript will populate the contacts here so they are all displayed on the main page -->
+    </div>
 
     <script>
+        // Complete deduplicated dataset with all emails and phones
         const directoryData = [
             { position: "President", name: "Alijah Faisal Akbarali MOMIN", phone: "281-748-8149", email: "fmomin@gmail.com" },
             { position: "Honorary Secretary", name: "Huzur Mukhi Imran Malik BANDEALI", phone: "281-216-2146", email: "imranmbandeali@gmail.com" },
             { position: "Mukhi Saheb, Houston Headquarter Jamat", name: "Huzur Mukhi Baqir Hassan ALI", phone: "832-433-5318", email: "alitimmy@gmail.com" },
-            { position: "Chairman, ITREB SW USA", name: "Huzur Mukhiani Neelofer TAJANI
+            { position: "Chairman, ITREB SW USA", name: "Huzur Mukhiani Neelofer TAJANI", phone: "281-627-4596", email: "tajani.neelofer@gmail.com" },
+            { position: "Chairman, Aga Khan Economic Planning Board (AKEPB)", name: "Murad HOODA", phone: "512-799-7941", email: "muradmhooda@gmail.com" },
+            { position: "Chairman, Aga Khan Education Board (AKEB)", name: "Nazish QAZI", phone: "281-650-9021", email: "nazishqazi@gmail.com" },
+            { position: "Chairman, Aga Khan Health Board (AKHB)", name: "Dr. Fatima BORICHA", phone: "404-751-7661", email: "fboricha1@yahoo.com" },
+            { position: "Chairman, Aga Khan Social Welfare Board (AKSWB)", name: "Huzur Mukhiani Asmita ALI", phone: "832-755-2205", email: "aali.swb@gmail.com" },
+            { position: "Chairman, Aga Khan Youth & Sports Board (AKYSB)", name: "Rozina MOMIN", phone: "281-844-6948", email: "rozimomin.swakysb@gmail.com" },
+            { position: "Communications and Publications Portfolio (C&P)", name: "Farah Ryan LALANI", phone: "281-515-2213", email: "thefarahlalani@gmail.com" },
+            { position: "Legal Matters Portfolio (LMP)", name: "Khatidja Soofi VELLANI", phone: "281-235-2935", email: "ksvellani@vellanilaw.com" },
+            { position: "Property Matters (PMP)", name: "Shaheen Shamsuddin MAREDIA", phone: "979-324-7890", email: "smaredia27@gmail.com" },
+            { position: "Member: Capacity Development, Community Engagement", name: "Asma Hirjee BHAI", phone: "469-774-2762", email: "asmaheerji@gmail.com" },
+            { position: "Member: Ismaili Volunteer Resource Management", name: "Huzur Mukhi Naeem Nasiruddin KHOWJA", phone: "281-777-2196", email: "naeemkhowja@gmail.com" },
+            { position: "Member: Lifelong Learning, ACCESS, Skills Development", name: "Huzur Mukhiani Amina Razaali RAZAK", phone: "281-782-5430", email: "arazak@comcast.net" },
+            { position: "Member: IJKC/ICH Programming", name: "Waheeda Thawerbhoy KARA", phone: "210-241-5433", email: "waheedakara@gmail.com" },
+            { position: "Member: Institutional Communications", name: "Zainab KHUWAJA-ALI", phone: "832-863-3759", email: "zainabkhuwaja@gmail.com" },
+            { position: "Member: Performance Management, Beaumont District, Arts & Culture", name: "Nermeen Ruknuddin DHUCA", phone: "512-584-4782", email: "nermeendhuca@gmail.com" },
+            { position: "Member: Settlement, Quality Neighborhoods", name: "Zabiullah Rasa AKBARI", phone: "804-522-6146", email: "dad.zabi786@gmail.com" },
+            { position: "Interim Member: Settlement, Quality Neighborhoods", name: "Huzur Mukhiani Mazbeen PUNJANI", phone: "281-704-8444", email: "maze3474@gmail.com" },
+            { position: "Chairman, ACCT (Central Texas: AUS & CST)", name: "Huzur Mukhi Karim S PRASLA", phone: "817-896-9183", email: "kp.prasla@gmail.com" },
+            { position: "Chairman, ACST (South Texas: CC & SAN)", name: "Huzur Mukhiani Salima Altaf SAFRI", phone: "901-438-0586", email: "salimasafri@gmail.com" },
+            { position: "Secretariat Staff: Administrative Officer", name: "Alijah Saheba Shainaz ALIBHAI", phone: "Office: 281-568-0218<br>Fax: 281-568-8130", email: "lcsw@usaji.org" },
+            { position: "Chairman, Conciliation & Arbitration Board (CAB)", name: "Alijah Saheba Parveen CAHROLIA", phone: "281-857-4561", email: "rcabsw@gmail.com" },
+            { position: "IMPORTANT NUMBERS", name: "ACCESS", phone: "1-844-552-2237<br>(1-844-55-ACCES)", email: "", isImportant: true }
+        ];
+
+        const container = document.getElementById('directoryList');
+
+        // Function to display all contacts on the main page
+        function renderContacts() {
+            container.innerHTML = ''; // Clear container
+            
+            directoryData.forEach(person => {
+                const importantClass = person.isImportant ? "important-number" : "";
+                
+                // Construct Email HTML if email exists
+                let emailSection = '';
+                if (person.email) {
+                    emailSection = `
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:${person.email}">${person.email}</a>
+                        </div>
+                    `;
+                }
+
+                // Construct Phone HTML
+                // Extracting just the first set of digits for the 'tel:' link to ensure it works on mobile
+                const callablePhone = person.phone.match(/[\d\-]+/)?.[0] || "";
+                
+                const cardHTML = `
+                    <div class="contact-card ${importantClass}">
+                        <div class="position">${person.position}</div>
+                        <h2 class="name">${person.name}</h2>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>
+                                ${callablePhone ? `<a href="tel:${callablePhone}">${person.phone}</a>` : person.phone}
+                            </span>
+                        </div>
+                        
+                        ${emailSection}
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // Search filter function to update the main page view in real-time
+        function filterContacts() {
+            let filter = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('contact-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let cardText = cards[i].innerText.toLowerCase();
+                
+                if (cardText.includes(filter)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        // Initialize the directory on the main page as soon as the window loads
+        window.onload = renderContacts;
+    </script>
+</body>
+</html>
