@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southwestern US Council Directory (2024-2025)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            margin: 20px auto;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+            display: block;
+        }
+
+        .search-bar:focus {
+            border-color: var(--accent-color);
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-position {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .card-name {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin: 0 0 15px 0;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-info i {
+            width: 20px;
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .contact-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .important-card {
+            border-top: 4px solid #e74c3c;
+            background-color: #fff9f9;
+        }
+
+        .important-card i {
+            color: #e74c3c;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            .card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Council Directory (Southwestern US)</h1>
+        <p>July 2024 - July 2025 Term</p>
+        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search by name or position..." onkeyup="filterCards()">
+    </div>
+
+    <div class="directory-grid" id="directoryGrid">
+        </div>
+
+    <script>
+        const directoryData = [
+            { position: "President", name: "Alijah Faisal Akbarali MOMIN", phone: "281-748-8149", email: "fmomin@gmail.com" },
+            { position: "Honorary Secretary", name: "Huzur Mukhi Imran Malik BANDEALI", phone: "281-216-2146", email: "imranmbandeali@gmail.com" },
+            { position: "Mukhi Saheb, Houston Headquarter Jamat", name: "Huzur Mukhi Baqir Hassan ALI", phone: "832-433-5318", email: "alitimmy@gmail.com" },
+            { position: "Chairman, ITREB SW USA", name: "Huzur Mukhiani Neelofer TAJANI
